@@ -29,12 +29,37 @@ final class UserViewController: UIViewController {
     private let readingBtn = UIButton(configuration: .filled())
     private let taskBtn    = UIButton(configuration: .tinted())
     private let savedSwitch = UISwitch()
+    private let scroll = UIScrollView()              // 키보드 회피용으로 프로퍼티화
 
     override func viewDidLoad() {
         super.viewDidLoad()
         title = "책상 인증"
         view.backgroundColor = .systemBackground
         setupUI()
+        // 키보드 회피 — 키보드가 가린 만큼 스크롤 inset 늘림.
+        let nc = NotificationCenter.default
+        nc.addObserver(self, selector: #selector(keyboardWillChange(_:)),
+                       name: UIResponder.keyboardWillShowNotification, object: nil)
+        nc.addObserver(self, selector: #selector(keyboardWillChange(_:)),
+                       name: UIResponder.keyboardWillChangeFrameNotification, object: nil)
+        nc.addObserver(self, selector: #selector(keyboardWillHide(_:)),
+                       name: UIResponder.keyboardWillHideNotification, object: nil)
+    }
+
+    @objc private func keyboardWillChange(_ note: Notification) {
+        guard let frame = (note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey]
+                            as? NSValue)?.cgRectValue else { return }
+        let overlap = max(0, view.bounds.maxY - frame.minY)
+        scroll.contentInset.bottom = overlap
+        scroll.verticalScrollIndicatorInsets.bottom = overlap
+        if bookTitleField.isFirstResponder {
+            let r = scroll.convert(bookTitleField.bounds, from: bookTitleField)
+            scroll.scrollRectToVisible(r.insetBy(dx: 0, dy: -16), animated: true)
+        }
+    }
+    @objc private func keyboardWillHide(_ note: Notification) {
+        scroll.contentInset.bottom = 0
+        scroll.verticalScrollIndicatorInsets.bottom = 0
     }
 
     override func viewWillAppear(_ animated: Bool) {
@@ -55,7 +80,7 @@ final class UserViewController: UIViewController {
         pendingLabel.textColor = .systemOrange
         pendingLabel.numberOfLines = 0
         pendingLabel.textAlignment = .center
-        pendingLabel.text = "⏳ 책상에서 숨 인증을 진행하세요… (대기 중)"
+        pendingLabel.text = "⏳ 책상에서 인증을 진행하세요… (대기 중)"
         pendingLabel.isHidden = true
 
         actionResultLabel.font = .preferredFont(forTextStyle: .subheadline)
@@ -71,6 +96,14 @@ final class UserViewController: UIViewController {
         bookTitleField.borderStyle = .roundedRect
         bookTitleField.delegate = self
         bookTitleField.returnKeyType = .done
+        // 키보드 위에 "완료" 툴바 — 입력 안 하고도 닫을 수 있게.
+        let toolbar = UIToolbar()
+        toolbar.sizeToFit()
+        toolbar.items = [
+            UIBarButtonItem(barButtonSystemItem: .flexibleSpace, target: nil, action: nil),
+            UIBarButtonItem(barButtonSystemItem: .done, target: self, action: #selector(dismissKeyboard))
+        ]
+        bookTitleField.inputAccessoryView = toolbar
 
         let sitGreen    = UIColor(red: 0.18, green: 0.55, blue: 0.20, alpha: 1)   // 진녹
         let leaveOrange = UIColor(red: 0.78, green: 0.35, blue: 0.08, alpha: 1)   // 진주황
@@ -119,10 +152,14 @@ final class UserViewController: UIViewController {
         stack.spacing = 14
         stack.translatesAutoresizingMaskIntoConstraints = false
 
-        let scroll = UIScrollView()
         scroll.translatesAutoresizingMaskIntoConstraints = false
         scroll.keyboardDismissMode = .interactive
         view.addSubview(scroll)
+
+        // 빈 곳 아무 데나 탭해도 키보드 닫힘 — 버튼 탭은 막지 않음.
+        let tap = UITapGestureRecognizer(target: self, action: #selector(dismissKeyboard))
+        tap.cancelsTouchesInView = false
+        view.addGestureRecognizer(tap)
         scroll.addSubview(stack)
         NSLayoutConstraint.activate([
             scroll.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
@@ -254,6 +291,7 @@ final class UserViewController: UIViewController {
         present(UINavigationController(rootViewController: picker), animated: true)
     }
     @objc private func tapClose() { app.requestAuth(.closeBook) }
+    @objc private func dismissKeyboard() { view.endEditing(true) }
 }
 
 extension UserViewController: MQTTObserver {

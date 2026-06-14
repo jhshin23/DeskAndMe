@@ -137,11 +137,13 @@ final class BookStore {
             book = Book(context: context)
             book.title = title
             book.createdAt = Date()
+            book.listed = false                     // 새 책 기본은 일회성; pending이 켜면 저장.
         }
-        // UI 가 적어둔 의사가 있으면 적용·소비(없으면 모델 기본값 = 독서·목록저장).
+        // UI 가 적어둔 의사가 있으면 적용·소비. listed는 ratchet — 한 번 저장되면
+        // 같은 책 다시 등록할 때 토글 끄고 와도 책장에서 빠지지 않음(원치 않는 강등 방지).
         if let p = pendingFlags.removeValue(forKey: Self.normKey(title)) {
             book.isReading = p.isReading
-            book.listed = p.listed
+            book.listed = book.listed || p.listed
         }
         activeBook = book
         UserDefaults.standard.set(book.title, forKey: activeBookKey)   // 재실행 지속

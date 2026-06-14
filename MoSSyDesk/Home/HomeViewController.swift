@@ -53,7 +53,7 @@ final class HomeViewController: UIViewController {
         pendingLabel.textColor = .systemOrange
         pendingLabel.textAlignment = .center
         pendingLabel.numberOfLines = 0
-        pendingLabel.text = "⏳ 책상에서 숨 인증 진행 중…"
+        pendingLabel.text = "⏳ 책상에서 인증 진행 중…"
         pendingLabel.isHidden = true
 
         bookCard.font = .preferredFont(forTextStyle: .body)

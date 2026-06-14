@@ -138,8 +138,8 @@ enum AuthResult: Equatable {
 
     var userText: String {
         switch self {
-        case .breathSuccess:            return "숨 인증 성공"
-        case .breathFail:               return "숨 인증 실패"
+        case .breathSuccess:            return "점검 성공"
+        case .breathFail:               return "점검 실패"
         case .bookTitleAccepted(let t): return "책 제목 등록: \(t)"
         case .bookTitleRejected:        return "책 제목 거부됨"
         case .sittingAuthed:            return "착석 인증 성공"

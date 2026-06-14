@@ -53,7 +53,7 @@ extension BookPickerViewController: UITableViewDataSource, UITableViewDelegate {
     }
     func tableView(_ t: UITableView, titleForHeaderInSection s: Int) -> String? {
         (isReadingFilter == false ? "저장된 할 일" : "저장된 책")
-            + " (선택 후 책상에서 숨 인증 필요)"
+            + " (선택 후 책상에서 인증 필요)"
     }
     func tableView(_ t: UITableView, cellForRowAt ip: IndexPath) -> UITableViewCell {
         let cell = t.dequeueReusableCell(withIdentifier: "cell", for: ip)

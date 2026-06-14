@@ -92,11 +92,11 @@ final class ViewerViewController: UIViewController {
         head.font = .preferredFont(forTextStyle: .headline)
         head.numberOfLines = 0
 
-        let desc = caption("숨 인증을 요청하면 유저가 책상에서 숨으로 응답해야 성공합니다. "
+        let desc = caption("점검을 요청하면 유저가 책상에서 응답해야 성공합니다. "
                            + "무응답이면 실패 = 자리에 없거나 딴짓.")
 
         var cfg = breathBtn.configuration
-        cfg?.title = "숨 인증 요청 (유저 점검)"
+        cfg?.title = "유저 점검 요청"
         cfg?.cornerStyle = .medium
         breathBtn.configuration = cfg
         breathBtn.addTarget(self, action: #selector(tapBreath), for: .touchUpInside)
@@ -156,8 +156,8 @@ final class ViewerViewController: UIViewController {
         breathHint.isHidden = can
         if !can {
             breathHint.text = app.sessionState != .active
-                ? "🚫 유저가 착석 인증으로 세션을 시작해야 숨 인증을 요청할 수 있어요."
-                : "🚫 부재중으로 확인됨 — 자리에 돌아오면 숨 인증을 요청할 수 있어요."
+                ? "🚫 유저가 착석 인증으로 세션을 시작해야 점검을 요청할 수 있어요."
+                : "🚫 부재중으로 확인됨 — 자리에 돌아오면 점검을 요청할 수 있어요."
         }
         view.setNeedsLayout()
     }
@@ -184,7 +184,7 @@ final class ViewerViewController: UIViewController {
                 itemsText: Self.itemsText(for: s),
                 checkText: {
                     let ok = s.checkSuccessCount, no = s.checkFailCount
-                    return (ok + no == 0) ? "숨 점검 없음" : "숨 점검 ✓\(ok) ✗\(no)"
+                    return (ok + no == 0) ? "점검 없음" : "점검 ✓\(ok) ✗\(no)"
                 }(),
                 checkLog: Self.checkLog(for: s))
         }

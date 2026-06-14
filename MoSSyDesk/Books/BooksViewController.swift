@@ -57,7 +57,7 @@ extension BooksViewController: UITableViewDataSource, UITableViewDelegate {
     }
 
     func tableView(_ t: UITableView, titleForHeaderInSection s: Int) -> String? {
-        "책상에서 숨 인증으로 등록된 책 (책별 기록)"
+        "책상에서 인증으로 등록된 책 (책별 기록)"
     }
 
     func tableView(_ t: UITableView, cellForRowAt ip: IndexPath) -> UITableViewCell {

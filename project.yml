@@ -1,0 +1,43 @@
+name: MoSSyDesk
+options:
+  bundleIdPrefix: com.mossy
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGNING_ALLOWED: "NO"
+
+packages:
+  CocoaMQTT:
+    url: https://github.com/emqx/CocoaMQTT
+    from: "2.1.6"
+  Charts:
+    url: https://github.com/danielgindi/Charts
+    from: "5.1.0"
+
+targets:
+  MoSSyDesk:
+    type: application
+    platform: iOS
+    sources:
+      - path: MoSSyDesk
+    settings:
+      base:
+        INFOPLIST_FILE: MoSSyDesk/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.mossy.MoSSyDesk
+        GENERATE_INFOPLIST_FILE: "NO"
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    dependencies:
+      - package: CocoaMQTT
+        product: CocoaMQTT
+      - package: Charts
+        product: DGCharts

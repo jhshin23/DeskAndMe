@@ -1,0 +1,43 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Xcode 빌드 산출물 / 사용자별 상태
+build/
+DerivedData/
+*.xcuserstate
+*.xcuserdatad
+xcuserdata/
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+
+# Swift Package Manager
+.build/
+.swiftpm/
+Packages/
+Package.pins
+Package.resolved
+
+# 빌드 부산물
+*.hmap
+*.ipa
+*.dSYM
+*.dSYM.zip
+*.app
+*.swp
+
+# iOS 시뮬레이터 데이터
+*.simulator
+
+# 의존성 매니저(혹시 추후 도입 시 대비)
+Pods/
+Carthage/Build/
+
+# 에디터
+.idea/
+.vscode/
+*.swiftc
+
+# 로그
+*.log

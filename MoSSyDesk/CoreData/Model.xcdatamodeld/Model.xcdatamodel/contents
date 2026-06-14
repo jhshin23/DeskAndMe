@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="23000" systemVersion="24F74" minimumToolsVersion="Automatic" sourceLanguage="Swift" usedWithSwiftData="NO" userDefinedModelVersionIdentifier="">
+    <entity name="Book" representedClassName="Book" syncable="YES">
+        <attribute name="createdAt" optional="NO" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="isReading" optional="NO" attributeType="Boolean" defaultValueString="YES" usesScalarValueType="YES"/>
+        <attribute name="lastReadAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="listed" optional="NO" attributeType="Boolean" defaultValueString="YES" usesScalarValueType="YES"/>
+        <attribute name="title" optional="NO" attributeType="String"/>
+        <relationship name="flips" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="FlipRecord" inverseName="book" inverseEntity="FlipRecord"/>
+        <relationship name="segments" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="ReadingSegment" inverseName="book" inverseEntity="ReadingSegment"/>
+        <relationship name="sessions" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="ReadingSession" inverseName="book" inverseEntity="ReadingSession"/>
+    </entity>
+    <entity name="FlipRecord" representedClassName="FlipRecord" syncable="YES">
+        <attribute name="at" optional="NO" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="flipCount" optional="NO" attributeType="Integer 64" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="gap" optional="NO" attributeType="Double" defaultValueString="-1" usesScalarValueType="YES"/>
+        <relationship name="book" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Book" inverseName="flips" inverseEntity="Book"/>
+        <relationship name="session" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="ReadingSession" inverseName="flips" inverseEntity="ReadingSession"/>
+    </entity>
+    <entity name="LivenessCheck" representedClassName="LivenessCheck" syncable="YES">
+        <attribute name="at" optional="NO" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="success" optional="NO" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <relationship name="session" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="ReadingSession" inverseName="checks" inverseEntity="ReadingSession"/>
+    </entity>
+    <entity name="ReadingSegment" representedClassName="ReadingSegment" syncable="YES">
+        <attribute name="endedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="startedAt" optional="NO" attributeType="Date" usesScalarValueType="NO"/>
+        <relationship name="book" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Book" inverseName="segments" inverseEntity="Book"/>
+        <relationship name="session" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="ReadingSession" inverseName="segments" inverseEntity="ReadingSession"/>
+    </entity>
+    <entity name="ReadingSession" representedClassName="ReadingSession" syncable="YES">
+        <attribute name="awaySeconds" optional="NO" attributeType="Double" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="endedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="startedAt" optional="NO" attributeType="Date" usesScalarValueType="NO"/>
+        <relationship name="book" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Book" inverseName="sessions" inverseEntity="Book"/>
+        <relationship name="checks" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="LivenessCheck" inverseName="session" inverseEntity="LivenessCheck"/>
+        <relationship name="flips" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="FlipRecord" inverseName="session" inverseEntity="FlipRecord"/>
+        <relationship name="segments" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="ReadingSegment" inverseName="session" inverseEntity="ReadingSegment"/>
+    </entity>
+</model>

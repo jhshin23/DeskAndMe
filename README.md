@@ -2,6 +2,14 @@
 
 신지현 · 2311122
 
+## 시연 영상
+
+<p align="center">
+  <a href="https://youtube.com/shorts/_jD-uqXb1WM">
+    <img src="https://img.youtube.com/vi/_jD-uqXb1WM/maxresdefault.jpg" width="360" alt="시연 영상 (YouTube Shorts)">
+  </a>
+</p>
+
 ## 스크린샷
 
 | 시스템 상태 | 책상 인증 | 책상 점검 |

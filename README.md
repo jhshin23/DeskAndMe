@@ -13,6 +13,8 @@
 
 ## 책상 시연
 
+책상 주인이 인증 요청에 응답하는 모습이다.
+
 <p align="center">
   <img src="docs/screenshots/desk.gif" width="480" alt="책상 시연">
 </p>
